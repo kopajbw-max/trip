@@ -28,6 +28,16 @@
     ul.list { padding-left: 0; list-style: none; margin: 0; }
     ul.list li { padding: 10px 0 10px 32px; position: relative; border-bottom: 1px dashed var(--line); }
     ul.list li::before { content: "✓"; position: absolute; left: 4px; color: var(--amber); font-weight: 700; }
+    .lead { margin: -8px 0 20px; color: #666; }
+    .kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .kit .item { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: #fff; }
+    .kit .num { display: block; color: var(--amber); font-weight: 700; font-size: 14px; }
+    .kit b { display: block; font-size: 17px; color: var(--navy); margin: 2px 0 4px; }
+    .kit .item span:last-child { font-size: 15px; color: #555; line-height: 1.6; }
+    .preview { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .preview figure { margin: 0; text-align: center; }
+    .preview img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .preview figcaption { font-size: 14px; color: #666; margin-top: 8px; }
     .cta { background: var(--soft); text-align: center; }
     .cta p { margin: 0 0 20px; }
     .note { font-size: 14px; color: #777; margin-top: 12px; }
@@ -61,14 +71,19 @@
 <section>
   <div class="wrap">
     <h2>체크리스트에 담긴 것</h2>
-    <ul class="list">
-      <li>출발 4주 전에 할 일 (좌석, 휠체어 지원, 보험 약관 확인)</li>
-      <li>부모님 체력별 하루 일정표 (관광지 수, 이동 수단, 쉬는 간격)</li>
-      <li>계단 없고 편한 숙소 고르는 기준</li>
-      <li>날생선 못 드시는 부모님을 위한 식당 고르는 기준</li>
-      <li>상비약과 짐 목록, 비상 연락처</li>
-      <li>부모님 지갑에 넣어 드리는 일본어 도움 카드</li>
-    </ul>
+    <p class="lead">10쪽, A4로 인쇄해서 바로 쓰는 실전용이에요.</p>
+    <div class="kit">
+      <div class="item"><span class="num">01</span><b>출발 4주 전 할 일</b><span>통로석, 휠체어 지원, 보험 약관까지 놓치기 쉬운 것만</span></div>
+      <div class="item"><span class="num">02</span><b>체력별 하루 일정표</b><span>가벼움·보통·넉넉, 부모님께 맞는 관광지 수와 쉬는 간격</span></div>
+      <div class="item"><span class="num">03</span><b>숙소 고르는 기준</b><span>엘리베이터, 침대 객실, 역에서 5분, 계단 없는 곳</span></div>
+      <div class="item"><span class="num">04</span><b>식당 고르는 기준</b><span>날생선 못 드셔도 만족하시는 메뉴와 의자석 확인</span></div>
+      <div class="item"><span class="num">05</span><b>상비약·짐·비상 연락처</b><span>평소 약 여유분부터 현지 긴급 번호까지 한 장에</span></div>
+      <div class="item"><span class="num">06</span><b>일본어 도움 카드</b><span>잘라서 부모님 지갑에 쏙, 말 대신 보여 주면 끝</span></div>
+    </div>
+    <div class="preview">
+      <figure><img src="assets/img/preview/schedule.png" alt="체력별 하루 일정표 페이지 미리보기" loading="lazy"><figcaption>체력별 하루 일정표</figcaption></figure>
+      <figure><img src="assets/img/preview/cards.png" alt="일본어 도움 카드 페이지 미리보기" loading="lazy"><figcaption>일본어 도움 카드</figcaption></figure>
+    </div>
   </div>
 </section>
 
