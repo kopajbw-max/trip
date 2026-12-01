@@ -7,169 +7,125 @@
   <meta name="description" content="덜 걷고, 잘 먹고, 서로 웃으며 돌아오는 일본 효도여행. 출발 4주 전부터 귀국까지 챙길 것을 담은 무료 체크리스트를 받아 보세요.">
   <meta property="og:title" content="부모님과 일본 효도여행 준비 체크리스트 (무료)">
   <meta property="og:description" content="체력별 일정표, 숙소·식당 고르는 기준, 부모님용 일본어 도움 카드까지 10쪽.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
-    :root {
-      --paper: #f6f1e7; --paper-2: #efe7d8; --ink: #2b2620; --ink-soft: #6b6156;
-      --rule: #d9cdb8; --red: #b6412e; --blue: #2f4a6d; --pen: #2f4a6d;
-    }
+    :root { --ink: #191919; --sub: #6e6e6e; --line: #ececec; --bg: #ffffff; --tint: #f7f6f3; --point: #ff6b4a; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; color: var(--ink); background: var(--paper);
-      font-family: 'Gowun Dodum', sans-serif; font-size: 17px; line-height: 1.8; word-break: keep-all;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-    h1, h2 { font-family: 'Gowun Batang', serif; font-weight: 700; letter-spacing: -0.01em; }
-    .hand { font-family: 'Nanum Pen Script', cursive; color: var(--pen); }
+    body { margin: 0; background: var(--bg); color: var(--ink); word-break: keep-all;
+      font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif; font-size: 17px; line-height: 1.7; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; }
 
-    /* 첫 화면 */
-    header { padding: 56px 0 40px; }
-    .stamp {
-      display: inline-block; border: 2px solid var(--red); color: var(--red);
-      padding: 2px 12px; font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 15px;
-      transform: rotate(-3deg); letter-spacing: 0.1em;
-    }
-    header h1 { font-size: clamp(30px, 6.4vw, 46px); line-height: 1.35; margin: 20px 0 16px; }
-    header h1 .u { background: linear-gradient(transparent 62%, #f1d38a 62%); }
-    header p { color: var(--ink-soft); margin: 0 0 28px; font-size: 18px; }
-    .margin-note { font-size: 26px; margin: 8px 0 0; transform: rotate(-1.5deg); display: inline-block; }
+    header { padding: 72px 0 56px; }
+    .hello { font-size: 15px; font-weight: 600; color: var(--point); margin: 0 0 14px; }
+    h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.3; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 800; }
+    header p { color: var(--sub); margin: 0 0 32px; font-size: 18px; }
+    .btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700;
+      font-size: 17px; padding: 15px 28px; border-radius: 999px; }
+    .btn:hover { background: #333; }
+    .meta { margin-top: 14px; font-size: 14px; color: var(--sub); }
 
-    .btn {
-      display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none;
-      font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 18px; padding: 14px 26px;
-      border-radius: 3px; box-shadow: 3px 3px 0 var(--red);
-    }
-    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--red); }
+    section { padding: 56px 0; }
+    .tint { background: var(--tint); }
+    h2 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.4; margin: 0 0 24px; font-weight: 800; }
 
-    section { padding: 40px 0; }
-    h2 { font-size: 26px; line-height: 1.4; margin: 0 0 6px; }
-    .sub { color: var(--ink-soft); margin: 0 0 22px; }
-    hr.torn { border: 0; height: 14px; margin: 0;
-      background: radial-gradient(circle at 7px -2px, var(--paper) 7px, var(--paper-2) 7.5px) repeat-x;
-      background-size: 14px 14px; }
+    .reasons { list-style: none; padding: 0; margin: 0; counter-reset: r; }
+    .reasons li { counter-increment: r; padding: 18px 0; border-top: 1px solid #e4e2dc; }
+    .reasons li:last-child { border-bottom: 1px solid #e4e2dc; }
+    .reasons li::before { content: counter(r); display: inline-block; width: 28px; font-weight: 800; color: var(--point); }
+    .reasons b { font-weight: 700; }
+    .reasons p { margin: 4px 0 0 28px; color: var(--sub); font-size: 16px; }
 
-    /* 세 가지 이유: 메모장 */
-    .memo { background: #fffdf7; border: 1px solid var(--rule); padding: 22px 24px 8px; position: relative;
-      }
-    .memo::before { content: ""; position: absolute; top: -10px; left: 50%; width: 90px; height: 22px; margin-left: -45px;
-      background: rgba(214, 196, 150, .55); transform: rotate(-2deg); }
-    .memo p { margin: 0 0 16px; line-height: 1.8; padding-bottom: 14px; border-bottom: 1px dashed #e3d8c4; }
-    .memo p:last-child { border-bottom: 0; }
-    .memo b { font-family: 'Gowun Batang', serif; }
-    .memo .x { color: var(--red); font-family: 'Nanum Pen Script', cursive; font-size: 24px; margin-right: 6px; }
+    .items { list-style: none; padding: 0; margin: 0; }
+    .items li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .items li:first-child { border-top: 1px solid var(--line); }
+    .check { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #fff0ec; color: var(--point);
+      font-size: 13px; font-weight: 800; display: grid; place-items: center; margin-top: 3px; }
+    .items b { display: block; font-weight: 700; }
+    .items span { color: var(--sub); font-size: 15px; }
 
-    /* 체크리스트: 수첩 목록 */
-    .notebook { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
-    .notebook li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-    .box { width: 20px; height: 20px; border: 2px solid var(--ink); margin-top: 6px; position: relative; }
-    .notebook li:nth-child(-n+2) .box::after { content: "✓"; position: absolute; left: 2px; top: -20px;
-      font-family: 'Nanum Pen Script', cursive; font-size: 34px; color: var(--red); }
-    .notebook b { font-family: 'Gowun Batang', serif; font-size: 18px; display: block; }
-    .notebook span { color: var(--ink-soft); font-size: 16px; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; display: block;
+      border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+    .shots figcaption { font-size: 14px; color: var(--sub); margin-top: 8px; }
 
-    .desk { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
-    .desk figure { margin: 0; }
-    .desk img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; background: #fff;
-      border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(60, 45, 20, .12); }
-    .desk figure:first-child img { transform: rotate(-1.5deg); }
-    .desk figure:last-child img { transform: rotate(1.2deg); }
-    .desk figcaption { font-family: 'Nanum Pen Script', cursive; font-size: 22px; color: var(--pen); text-align: center; margin-top: 8px; }
+    .get { background: var(--ink); color: #fff; border-radius: 20px; padding: 36px 28px; }
+    .get h2 { color: #fff; margin-bottom: 10px; }
+    .get p { color: #bdbdbd; margin: 0 0 26px; }
+    .get .btn { background: var(--point); }
+    .get .btn:hover { background: #ff5a35; }
+    .get .meta { color: #9a9a9a; }
 
-    /* 신청: 탑승권 */
-    .ticket { display: grid; grid-template-columns: 1fr auto; background: #fffdf7; border: 1px solid var(--rule); position: relative; }
-    .ticket .main { padding: 26px 26px 24px; }
-    .ticket .stub { border-left: 2px dashed var(--rule); padding: 26px 22px; text-align: center; display: flex; flex-direction: column; justify-content: center; min-width: 150px; }
-    .ticket .label { font-size: 12px; letter-spacing: 0.2em; color: var(--ink-soft); }
-    .ticket .route { font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 22px; margin: 2px 0 10px; }
-    .ticket p { margin: 0 0 18px; color: var(--ink-soft); }
-    .ticket .free { font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 34px; color: var(--red); line-height: 1.1; }
-    .note { font-size: 14px; color: var(--ink-soft); margin-top: 12px; }
+    details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    details:first-of-type { border-top: 1px solid var(--line); }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--sub); font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; color: var(--sub); font-size: 16px; }
 
-    details { border-bottom: 1px solid var(--rule); padding: 12px 0; }
-    summary { font-family: 'Gowun Batang', serif; font-weight: 700; cursor: pointer; }
-    details p { margin: 8px 0 4px; color: var(--ink-soft); }
-    footer { padding: 28px 0 40px; font-size: 13px; color: var(--ink-soft); }
-
-    @media (max-width: 560px) {
-      .ticket { grid-template-columns: 1fr; }
-      .ticket .stub { border-left: 0; border-top: 2px dashed var(--rule); flex-direction: row; gap: 12px; align-items: center; justify-content: center; }
-      .desk { gap: 14px; }
-    }
+    footer { padding: 32px 0 48px; font-size: 13px; color: #9a9a9a; }
   </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <span class="stamp">무료 체크리스트</span>
-    <h1>부모님과 가는 일본 여행,<br><span class="u">덜 걷고 잘 먹고</span> 웃으며 돌아오세요</h1>
-    <p>출발 4주 전부터 귀국까지 꼭 챙길 것만 모은 10쪽짜리 체크리스트를 무료로 드립니다.</p>
+    <p class="hello">부모님과 첫 일본 여행을 준비 중이라면</p>
+    <h1>덜 걷고, 잘 먹고,<br>웃으면서 돌아오는<br>효도여행 체크리스트</h1>
+    <p>출발 4주 전부터 귀국까지, 꼭 챙길 것만 10쪽에 담았어요. 무료로 받아 가세요.</p>
     <a class="btn js-signup" href="#signup">무료로 받기</a>
-    <div><span class="hand margin-note">인쇄해서 하나씩 체크하면 끝!</span></div>
+    <div class="meta">PDF · A4 인쇄용 · 1분이면 신청 끝</div>
   </div>
 </header>
 
-<hr class="torn">
-<div style="background: var(--paper-2);">
-<section>
+<section class="tint">
   <div class="wrap">
-    <h2>효도여행이 틀어지는 세 가지 이유</h2>
-    <p class="sub">다녀온 자녀들이 가장 많이 하는 후회예요.</p>
-    <div class="memo">
-      <p><span class="x">✗</span><b>너무 많이 걸었다.</b> 사진 속 관광지는 가까워 보여도, 부모님께는 하루 만 보가 무리일 수 있어요.</p>
-      <p><span class="x">✗</span><b>입에 안 맞았다.</b> 날생선, 차가운 음식, 바닥에 앉는 식당. 사흘째부터 부모님이 식사를 피하세요.</p>
-      <p><span class="x">✗</span><b>예상 못 한 일이 생겼다.</b> 길에서 떨어지거나, 약이 떨어지거나, 화장실을 못 찾거나.</p>
-    </div>
+    <h2>효도여행, 보통 이 세 가지에서 틀어져요</h2>
+    <ol class="reasons">
+      <li><b>너무 많이 걸었어요</b><p>사진으론 가까워 보여도, 부모님께 하루 만 보는 무리예요.</p></li>
+      <li><b>입에 안 맞았어요</b><p>날생선, 차가운 음식, 바닥에 앉는 식당. 사흘째부터 식사를 피하세요.</p></li>
+      <li><b>예상 못 한 일이 생겼어요</b><p>길에서 떨어지거나, 약이 떨어지거나, 화장실을 못 찾거나.</p></li>
+    </ol>
   </div>
 </section>
-</div>
-<hr class="torn" style="transform: rotate(180deg);">
 
 <section>
   <div class="wrap">
-    <h2>체크리스트에 담긴 것</h2>
-    <p class="sub">10쪽, A4로 인쇄해서 바로 쓰는 실전용이에요.</p>
-    <ul class="notebook">
-      <li><span class="box"></span><div><b>출발 4주 전 할 일</b><span>통로석, 휠체어 지원, 보험 약관까지 놓치기 쉬운 것만</span></div></li>
-      <li><span class="box"></span><div><b>체력별 하루 일정표</b><span>가벼움·보통·넉넉, 부모님께 맞는 관광지 수와 쉬는 간격</span></div></li>
-      <li><span class="box"></span><div><b>숙소 고르는 기준</b><span>엘리베이터, 침대 객실, 역에서 5분, 계단 없는 곳</span></div></li>
-      <li><span class="box"></span><div><b>식당 고르는 기준</b><span>날생선 못 드셔도 만족하시는 메뉴와 의자석 확인</span></div></li>
-      <li><span class="box"></span><div><b>상비약·짐·비상 연락처</b><span>평소 약 여유분부터 현지 긴급 번호까지 한 장에</span></div></li>
-      <li><span class="box"></span><div><b>일본어 도움 카드</b><span>잘라서 부모님 지갑에 쏙, 말 대신 보여 주면 끝</span></div></li>
+    <h2>이런 게 들어 있어요</h2>
+    <ul class="items">
+      <li><span class="check">✓</span><div><b>출발 4주 전 할 일</b><span>통로석, 휠체어 지원, 보험 약관처럼 놓치기 쉬운 것</span></div></li>
+      <li><span class="check">✓</span><div><b>체력별 하루 일정표</b><span>부모님께 맞는 관광지 수와 쉬는 간격</span></div></li>
+      <li><span class="check">✓</span><div><b>숙소 고르는 기준</b><span>엘리베이터, 침대 객실, 역에서 5분</span></div></li>
+      <li><span class="check">✓</span><div><b>식당 고르는 기준</b><span>날생선 못 드셔도 만족하시는 메뉴</span></div></li>
+      <li><span class="check">✓</span><div><b>상비약·짐·비상 연락처</b><span>평소 약 여유분부터 현지 긴급 번호까지</span></div></li>
+      <li><span class="check">✓</span><div><b>일본어 도움 카드</b><span>잘라서 부모님 지갑에 넣어 드리면 끝</span></div></li>
     </ul>
-    <div class="desk">
+    <div class="shots">
       <figure><img src="assets/img/preview/schedule.png" alt="체력별 하루 일정표 페이지 미리보기" loading="lazy"><figcaption>체력별 하루 일정표</figcaption></figure>
-      <figure><img src="assets/img/preview/cards.png" alt="일본어 도움 카드 페이지 미리보기" loading="lazy"><figcaption>부모님 지갑용 일본어 카드</figcaption></figure>
+      <figure><img src="assets/img/preview/cards.png" alt="일본어 도움 카드 페이지 미리보기" loading="lazy"><figcaption>일본어 도움 카드</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section id="signup">
   <div class="wrap">
-    <div class="ticket">
-      <div class="main">
-        <div class="label">BOARDING PASS</div>
-        <div class="route">서울 → 일본, 부모님과 함께</div>
-        <p>신청서에 이메일과 가실 지역을 적어 주시면 바로 받으실 수 있어요. 일정표·지도 목록까지 담은 지역별 준비 키트가 나오면 가장 먼저 할인가로 알려 드립니다.</p>
-        <a class="btn js-signup" href="#signup">신청서 작성하기</a>
-        <div class="note">이메일은 체크리스트 발송과 준비 키트 안내에만 사용합니다.</div>
-      </div>
-      <div class="stub">
-        <div class="label">PRICE</div>
-        <div class="free">무료</div>
-        <div class="hand" style="font-size: 22px;">10쪽 PDF</div>
-      </div>
+    <div class="get">
+      <h2>지금 무료로 받아 보세요</h2>
+      <p>이메일과 가실 지역만 알려 주세요. 지역별 준비 키트(일정표·지도 목록)가 나오면 가장 먼저, 할인가로 알려 드릴게요.</p>
+      <a class="btn js-signup" href="#signup">신청서 작성하기</a>
+      <div class="meta">이메일은 체크리스트 발송과 준비 키트 안내에만 써요.</div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>자주 묻는 질문</h2>
+    <h2>궁금한 점</h2>
     <details><summary>정말 무료인가요?</summary><p>네. 신청서만 작성하시면 PDF를 바로 받으실 수 있어요.</p></details>
-    <details><summary>어느 지역에 맞춘 내용인가요?</summary><p>체크리스트는 일본 어느 지역이든 쓸 수 있게 만들었어요. 신청서에 가실 지역을 적어 주시면, 가장 많이 요청된 지역부터 일정표와 지도 목록을 담은 준비 키트를 만듭니다.</p></details>
-    <details><summary>인쇄해서 써도 되나요?</summary><p>네. A4로 인쇄해서 하나씩 체크하며 쓰시도록 만들었어요. 마지막 장의 일본어 카드는 잘라서 부모님 지갑에 넣어 드리세요.</p></details>
+    <details><summary>어느 지역에 맞춘 내용인가요?</summary><p>일본 어느 지역이든 쓸 수 있어요. 신청서에 가실 지역을 적어 주시면, 많이 요청된 지역부터 일정표와 지도 목록을 담은 준비 키트를 만들어요.</p></details>
+    <details><summary>인쇄해서 써도 되나요?</summary><p>그럼요. A4로 뽑아서 하나씩 체크하며 쓰세요. 마지막 장 일본어 카드는 잘라서 부모님 지갑에 쏙.</p></details>
   </div>
 </section>
 
